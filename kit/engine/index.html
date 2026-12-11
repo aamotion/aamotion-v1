@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>aamotion 3D Toon Engine</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #000;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #hud {
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <canvas id="hud" width="1080" height="1920"></canvas>
+  <script>
+    window.__AAMOTION_ERRORS__ = [];
+    window.addEventListener('error', (e) => {
+      const msg = String(e.message || e);
+      window.err = msg;
+      window.__AAMOTION_ERRORS__.push(msg);
+      console.error('AAMOTION_ERR:', msg);
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const msg = String(e.reason || e);
+      window.err = msg;
+      window.__AAMOTION_ERRORS__.push(msg);
+      console.error('AAMOTION_REJ:', msg);
+    });
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
